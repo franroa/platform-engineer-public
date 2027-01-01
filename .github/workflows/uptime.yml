@@ -1,0 +1,19 @@
+# Vigilancia desde fuera de casa (el homelab se apaga por la noche).
+# GitHub desactiva los horarios de un repo público tras 60 días sin actividad y avisa por correo.
+name: uptime
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          curl -fsS -o /dev/null --retry 3 --retry-delay 20 --retry-all-errors -m 20 https://franciscoroa.com/ && exit 0
+          curl -fsS -m 20 -H "Title: franciscoroa.com no responde" -H "Priority: high" \
+            -d "La comprobacion externa ha fallado" "https://ntfy.sh/$NTFY_TOPIC"
+          exit 1
