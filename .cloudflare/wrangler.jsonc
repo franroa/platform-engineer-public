@@ -1,4 +1,4 @@
-// Portfolio en Cloudflare Workers: solo ficheros estáticos. El dominio lo gestiona Terraform (repo privado homelab).
+// Portfolio on Cloudflare Workers: static files only. Terraform manages the domain (private homelab repo).
 {
   "name": "platform-engineer",
   "compatibility_date": "2026-12-01",
