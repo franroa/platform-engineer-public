@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Comprueba dist/: enlaces internos rotos, accesibilidad básica y palabras que no deben publicarse.
+"""Checks dist/: broken internal links, basic accessibility and words that must not be published.
 
-LEAK_WORDS (opcional, separadas por comas) viene de un secreto. Los registros son públicos: nunca se imprime la palabra.
+LEAK_WORDS (optional, comma-separated) comes from a secret. The logs are public: the word is never printed.
 """
 import html.parser
 import os
@@ -23,8 +23,8 @@ class Page(html.parser.HTMLParser):
         self.lang |= tag == "html" and bool(a.get("lang"))
         self.title |= tag == "title"
         if tag == "img" and "alt" not in a:
-            self.problems.append(f"imagen sin alt: {a.get('src')}")
-        # Con "onerror" la imagen es opcional a propósito (la foto del CV).
+            self.problems.append(f"image without alt: {a.get('src')}")
+        # With "onerror" the image is optional on purpose (the CV photo).
         self.links += [a[k] for k in ("href", "src") if a.get(k) and not (k == "src" and "onerror" in a)]
 
 
@@ -44,17 +44,17 @@ def check(site, words=()):
             continue
         name = path.relative_to(site).as_posix()
         text = path.read_bytes().decode("utf-8", "ignore").lower()
-        if name in ("index.html", "cv.html"):   # la empresa en la trayectoria del CV sí se publica
+        if name in ("index.html", "cv.html"):   # the company in the CV work history is meant to be published
             for w in words:
                 text = text.replace(f"{w} ·", "").replace(f"in {w}", "")
         if any(w in text or w in name.lower() for w in words):
-            problems.append(f"{name}: contiene una palabra prohibida")
+            problems.append(f"{name}: contains a forbidden word")
         if path.suffix == ".html":
             page = Page()
             page.feed(path.read_text(encoding="utf-8"))
             problems += [f"{name}: {p}" for p in page.problems]
-            problems += [f"{name}: sin atributo lang"] * (page.html and not page.lang) + [f"{name}: sin título"] * (not page.title)
-            problems += [f"{name}: enlace roto: {link}" for link in page.links if not exists(site, path, link)]
+            problems += [f"{name}: missing lang attribute"] * (page.html and not page.lang) + [f"{name}: missing title"] * (not page.title)
+            problems += [f"{name}: broken link: {link}" for link in page.links if not exists(site, path, link)]
     return problems
 
 

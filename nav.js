@@ -1,7 +1,7 @@
 // nav.js — the one top navbar for every page. Injects its own CSS, markup and mobile behavior,
 // so the bar is defined in exactly one place. Include it once per page:
 //
-//   <script src="nav.js" data-page="home|terminal|posts|map|cv|conoceme"></script>
+//   <script src="nav.js" data-page="home|terminal|posts|map|cv|get-to-know-me"></script>
 //
 // data-page picks the active link. The map (data-page="map") uses id="pf-nav" (kept so the
 // internal build strips it and embed-mode hides it), a slightly more compact height because its
@@ -73,7 +73,7 @@
   var linksHtml = sections.map(function (x) { return link(A + '#' + x[0], x[1], x[0]); }).join('')
     + link('terminal.html', 'Terminal', 'terminal')
     + link('cv.html', 'CV', 'cv')
-    + link('conoceme.html', 'Get to know me', 'conoceme');
+    + link('get-to-know-me.html', 'Get to know me', 'get-to-know-me');
   if (!isMap) linksHtml += '<a class="cta" href="ultraplatform.html"><svg class="ci" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity=".4" stroke-width="1"/><g transform="rotate(-24 12 12)"><ellipse cx="12" cy="12" rx="10" ry="3.7" stroke="currentColor" stroke-width="1.2"/><circle cx="21.5" cy="12" r="1.5" fill="currentColor"/></g><path d="M12 6 17.2 9 17.2 15 12 18 6.8 15 6.8 9Z" fill="currentColor"/></svg>Explore the Ultra Platform twice <span aria-hidden="true">↗</span></a>';
 
   var nav = document.createElement('nav');
